@@ -17,22 +17,26 @@ Kullanıcıdan Alınan Bilgilerle Dinamik Alışveriş Listesi Oluşturma
 
 let products = [];
 
-let productNumber = Number(prompt("Kaç Adet Ürün Eklemek İstiyorsunuz?"));
+let productNumber;
 
-if (productNumber < 0){
-  alert("Negatif Bir Sayı Giremezsiniz");
-}
+do {
+  productNumber = Number(prompt("Kaç Adet Ürün Eklemek İstiyorsunuz?"));
 
-if(productNumber === 0){
-  alert("0 Giremezsiniz");
-}
+  if (isNaN(productNumber)) {
+    alert("Sayısal Bir Değer Giriniz");
+  } else if (productNumber <= 0) {
+    alert("0 veya Negatif Bir Sayı Giremezsiniz");
+  }
+} while (isNaN(productNumber) || productNumber <= 0);
 
 for (let i = 0; i < productNumber; i++) {
-  let productName = prompt((i+1) + ". Ürümü Giriniz");
-
-  if (productName === ""){
-    alert("Ürün İsmi Girmeniz Gerekiyor");
-  }
+  let productName;
+  do {
+    productName = prompt((i + 1) + ". Ürümü Giriniz");
+    if (productName === null || productName === "" || productName.trim() === "") {
+      alert("Ürün İsmi Girmeniz Gerekiyor");
+    }
+  } while (productName === null || productName === "" || productName.trim() === "");
   products.push(productName);
 }
 
