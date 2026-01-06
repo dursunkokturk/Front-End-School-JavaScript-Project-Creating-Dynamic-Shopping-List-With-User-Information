@@ -14,3 +14,26 @@ Kullanıcıdan Alınan Bilgilerle Dinamik Alışveriş Listesi Oluşturma
     Listede toplam kaç ürün olduğu kullanıcıya gösterilecektir.
 
 */
+
+let products = [];
+
+let productNumber = Number(prompt("Kaç Adet Ürün Eklemek İstiyorsunuz?"));
+
+if (productNumber < 0){
+  alert("Negatif Bir Sayı Giremezsiniz");
+}
+
+if(productNumber === 0){
+  alert("0 Giremezsiniz");
+}
+
+for (let i = 0; i < productNumber; i++) {
+  let productName = prompt((i+1) + ". Ürümü Giriniz");
+
+  if (productName === ""){
+    alert("Ürün İsmi Girmeniz Gerekiyor");
+  }
+  products.push(productName);
+}
+
+console.log(`Ürünleriniz : ${products}`);
